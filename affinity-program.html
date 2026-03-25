@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программа Лаборатории — Affinity Internal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-line: rgba(201,168,76,0.25);
+  --cream: #F7F4EE;
+  --ink: #1A1510;
+  --ink-mid: #3D3428;
+  --warm-gray: #8A8070;
+  --border: rgba(201,168,76,0.18);
+  --white: #FFFFFF;
+  --bg: #F2EFE8;
+  --day1: #4A8AC4;
+  --day2: #C9A84C;
+  --day3: #5A9B6E;
+  --warn: #D4875A;
+  --code-bg: #1E1B14;
+  --code-border: rgba(201,168,76,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 0 32px;
+  display: flex; align-items: center; gap: 0;
+  height: 52px;
+}
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600; letter-spacing: 5px;
+  color: var(--gold); margin-right: 32px;
+  padding-right: 32px;
+  border-right: 1px solid rgba(201,168,76,0.2);
+  white-space: nowrap;
+}
+.nav-badge {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(247,244,238,0.35); font-weight: 500;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 3px 10px; border-radius: 2px;
+  margin-right: 24px;
+}
+.nav-links {
+  display: flex; gap: 0; list-style: none; margin-left: auto;
+}
+.nav-links a {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(247,244,238,0.45); text-decoration: none; font-weight: 500;
+  padding: 0 16px; height: 52px; display: flex; align-items: center;
+  border-left: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--gold); background: rgba(201,168,76,0.05); }
+.nav-links a.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
+
+/* ─── LAYOUT ─── */
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 52px); }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  background: var(--ink);
+  border-right: 1px solid rgba(201,168,76,0.1);
+  padding: 32px 0;
+  position: sticky; top: 52px;
+  height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+.sidebar-section {
+  margin-bottom: 8px;
+}
+.sidebar-section-label {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(247,244,238,0.2); font-weight: 600;
+  padding: 0 20px; margin-bottom: 6px; margin-top: 20px;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 20px;
+  font-size: 11px; color: rgba(247,244,238,0.5);
+  text-decoration: none; font-weight: 400; letter-spacing: 0.3px;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+}
+.sidebar-link:hover { color: var(--gold); background: rgba(201,168,76,0.05); }
+.sidebar-link.active { color: var(--gold); border-left-color: var(--gold); background: rgba(201,168,76,0.08); }
+.sidebar-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: var(--c, rgba(247,244,238,0.15));
+}
+
+/* ─── MAIN ─── */
+.main { padding: 48px 56px 100px; max-width: 920px; }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  margin-bottom: 56px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.page-eyebrow {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.page-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300; color: var(--ink);
+  line-height: 1.05; margin-bottom: 12px;
+}
+.page-title em { color: var(--gold); font-style: italic; }
+.page-subtitle {
+  font-size: 13px; color: var(--warm-gray); line-height: 1.7;
+  max-width: 620px;
+}
+.page-meta {
+  display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;
+}
+.meta-chip {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--warm-gray); font-weight: 500;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+/* ─── SECTION ANCHOR ─── */
+.section-anchor {
+  display: block; height: 52px; margin-top: -52px; visibility: hidden;
+}
+
+/* ─── DAY HEADER ─── */
+.day-header {
+  display: flex; align-items: stretch; gap: 0;
+  margin-bottom: 32px; margin-top: 56px;
+  border-radius: 2px; overflow: hidden;
+}
+.day-num-block {
+  background: var(--day-color, var(--gold));
+  width: 80px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px;
+  padding: 20px 0;
+}
+.day-num-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 300; color: #fff;
+  line-height: 1;
+}
+.day-num-label {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.6); font-weight: 600;
+}
+.day-info {
+  background: var(--white);
+  flex: 1; padding: 20px 28px;
+  border: 1px solid var(--border); border-left: none;
+  border-top: 3px solid var(--day-color, var(--gold));
+}
+.day-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--day-color, var(--gold)); font-weight: 600; margin-bottom: 6px;
+}
+.day-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.day-goal {
+  font-size: 12px; color: var(--warm-gray); font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+}
+.day-chips { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.day-chip {
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--day-color, var(--gold)); font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--day-color-rgb, 201,168,76), 0.3);
+  background: rgba(var(--day-color-rgb, 201,168,76), 0.06);
+}
+
+/* ─── TIMELINE ─── */
+.timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 28px; }
+.timeline-slot {
+  display: grid; grid-template-columns: 96px 1fr;
+  gap: 0;
+  position: relative;
+}
+.timeline-slot::before {
+  content: '';
+  position: absolute; left: 95px; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.timeline-slot:last-child::before { height: 50%; bottom: auto; }
+.timeline-time {
+  padding: 14px 16px 14px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--day-color, var(--gold));
+  font-weight: 400; letter-spacing: 0.5px;
+  text-align: right;
+  position: relative;
+}
+.timeline-time::after {
+  content: '';
+  position: absolute; right: -5px; top: 50%;
+  transform: translateY(-50%);
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--day-color, var(--gold));
+  border: 2px solid var(--bg);
+  z-index: 1;
+}
+.timeline-body {
+  padding: 14px 0 14px 24px;
+}
+.timeline-slot-title {
+  font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+}
+.timeline-slot-desc {
+  font-size: 12px; color: var(--warm-gray); line-height: 1.6;
+}
+
+/* ─── SCRIPT BOX ─── */
+.script-box {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  position: relative;
+}
+.script-label {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(201,168,76,0.5); font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.script-label::before { content: '▶'; font-size: 7px; color: var(--gold); }
+.script-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: rgba(247,244,238,0.8);
+  line-height: 1.8; white-space: pre-wrap;
+}
+.script-text .highlight { color: var(--gold); }
+.script-text .comment { color: rgba(247,244,238,0.3); font-style: italic; }
+
+/* ─── CHECKLIST BOX ─── */
+.checklist-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--day-color, var(--gold));
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.checklist-title {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--day-color, var(--gold)); font-weight: 600; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.checklist-title::before { content: '☐'; font-size: 12px; }
+.checklist-items { display: flex; flex-direction: column; gap: 0; }
+.checklist-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 7px 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+  font-size: 12px; color: var(--ink-mid); line-height: 1.5;
+}
+.checklist-item:last-child { border-bottom: none; }
+.ci-box {
+  width: 16px; height: 16px; flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 2px; margin-top: 1px;
+}
+.ci-sub {
+  font-size: 11px; color: var(--warm-gray); margin-top: 4px;
+  padding-left: 28px; display: block;
+}
+
+/* ─── HW BOX ─── */
+.hw-box {
+  background: linear-gradient(135deg, #FDFBF6, #F7F4EE);
+  border: 1px solid var(--border);
+  padding: 24px 28px; margin: 20px 0;
+  position: relative;
+}
+.hw-box::before {
+  content: 'ДЗ';
+  position: absolute; top: -10px; left: 20px;
+  background: var(--day-color, var(--gold));
+  color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  padding: 2px 10px;
+}
+.hw-title {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--day-color, var(--gold)); font-weight: 600; margin-bottom: 16px;
+  margin-top: 4px;
+}
+.hw-task {
+  margin-bottom: 16px; padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+.hw-task:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.hw-task-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold); font-weight: 500;
+  margin-bottom: 6px; display: flex; gap: 8px; align-items: center;
+}
+.hw-task-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.hw-task-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.7; }
+.hw-task-items { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.hw-task-item {
+  font-size: 11px; color: var(--warm-gray); display: flex; gap: 10px;
+}
+.hw-task-item::before { content: '·'; color: var(--gold); flex-shrink: 0; }
+.hw-deadline {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--warm-gray);
+  display: flex; gap: 8px; align-items: center;
+}
+.hw-deadline strong { color: var(--gold); }
+
+/* ─── INFO BLOCK ─── */
+.info-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 20px 24px; margin: 16px 0;
+}
+.info-block-title {
+  font-size: 11px; font-weight: 600; color: var(--ink);
+  letter-spacing: 0.5px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.info-block-title .ib-icon { color: var(--gold); }
+
+/* ─── CALC BOX ─── */
+.calc-box {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 2px;
+  padding: 20px 24px; margin: 16px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: rgba(247,244,238,0.75);
+  line-height: 1.9;
+}
+.calc-title {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 14px;
+  opacity: 0.7;
+}
+.calc-line-head { color: rgba(247,244,238,0.3); }
+.calc-line-key { color: rgba(201,168,76,0.8); }
+.calc-line-val { color: rgba(247,244,238,0.9); }
+.calc-line-result { color: var(--gold); font-weight: 500; }
+.calc-divider {
+  height: 1px; background: rgba(201,168,76,0.15);
+  margin: 8px 0;
+}
+
+/* ─── WARNING / TIP ─── */
+.tip {
+  padding: 14px 18px; margin: 12px 0;
+  border-radius: 2px;
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 12px; line-height: 1.6;
+}
+.tip.warn { background: rgba(212,135,90,0.08); border-left: 3px solid var(--warn); color: #7A4A2A; }
+.tip.info { background: rgba(74,138,196,0.08); border-left: 3px solid var(--day1); color: #2A4A6A; }
+.tip.success { background: rgba(90,155,110,0.08); border-left: 3px solid var(--day3); color: #2A5A3A; }
+.tip-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.tip strong { font-weight: 600; }
+
+/* ─── TABLE ─── */
+.data-table {
+  width: 100%; border-collapse: collapse; margin: 16px 0;
+  font-size: 12px;
+}
+.data-table th {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--warm-gray); font-weight: 600;
+  padding: 8px 12px; text-align: left;
+  border-bottom: 2px solid var(--border);
+  background: var(--white);
+}
+.data-table td {
+  padding: 10px 12px; color: var(--ink-mid);
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  vertical-align: top;
+}
+.data-table tr:hover td { background: rgba(201,168,76,0.03); }
+.data-table .td-gold { color: var(--gold); font-weight: 500; font-family: 'JetBrains Mono', monospace; }
+.data-table .td-flag-red { color: #C05050; font-weight: 600; }
+.data-table .td-flag-green { color: #5A9B6E; font-weight: 600; }
+
+/* ─── RESULT BLOCK ─── */
+.result-block {
+  background: var(--ink);
+  padding: 18px 24px; margin: 20px 0;
+  display: flex; align-items: center; gap: 16px;
+}
+.result-icon { font-size: 20px; flex-shrink: 0; }
+.result-label {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(201,168,76,0.6); font-weight: 600; margin-bottom: 4px;
+}
+.result-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: #F7F4EE;
+}
+
+/* ─── SECTION TITLE ─── */
+.section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--warm-gray);
+  margin: 32px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── VARIANT TABS ─── */
+.variant-tabs { display: flex; gap: 0; margin: 24px 0 0; }
+.variant-tab {
+  padding: 10px 20px; font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--white); color: var(--warm-gray);
+  transition: all 0.2s;
+}
+.variant-tab.active {
+  background: var(--day-color, var(--gold));
+  color: var(--white); border-color: var(--day-color, var(--gold));
+}
+
+/* ─── TWO COL ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.col-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--c-top, var(--gold));
+  padding: 16px 18px;
+}
+.col-card-title { font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.col-list { display: flex; flex-direction: column; gap: 6px; }
+.col-item {
+  font-size: 11px; color: var(--ink-mid);
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 5px 0; border-bottom: 1px solid rgba(201,168,76,0.06);
+}
+.col-item:last-child { border-bottom: none; }
+.col-item::before { content: '→'; color: var(--gold); flex-shrink: 0; font-size: 10px; margin-top: 1px; }
+
+/* ─── COLLAPSE / DIVIDER ─── */
+hr.fancy {
+  border: none; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 40px 0; opacity: 0.3;
+}
+
+/* ─── FEEDBACK EXAMPLE ─── */
+.feedback-grid { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fb-bubble {
+  padding: 12px 16px; border-radius: 2px;
+  font-size: 12px; line-height: 1.6;
+}
+.fb-bubble.participant {
+  background: rgba(74,138,196,0.08);
+  border-left: 2px solid var(--day1);
+  color: #2A4A6A;
+}
+.fb-bubble.coach {
+  background: rgba(201,168,76,0.08);
+  border-left: 2px solid var(--gold);
+  color: var(--ink-mid);
+}
+.fb-who {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 6px; opacity: 0.7;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">AFFINITY</div>
+  <div class="nav-badge">ВНУТРЕННИЙ РЕСУРС</div>
+  <ul class="nav-links">
+    <li><a href="affinity-lab.html">Главная</a></li>
+    <li><a href="affinity-program.html" class="active">Программа</a></li>
+    <li><a href="affinity-prompts.html">ИИ-Промпты</a></li>
+  </ul>
+</nav>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Обзор</div>
+    <a href="#overview" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Структура и принципы</a>
+    <a href="#principles" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Правило «пинг-понг»</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">День 1 · Смыслы</div>
+    <a href="#d1-goal" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Цель и задачи</a>
+    <a href="#d1-timeline" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Таймлайн 90 мин</a>
+    <a href="#d1-scripts" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Скрипты ведущего</a>
+    <a href="#d1-checklist" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Чек-лист слайдов</a>
+    <a href="#d1-interactive" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Интерактив</a>
+    <a href="#d1-hw" class="sidebar-link"><div class="sidebar-dot" style="--c:#4A8AC4"></div> Домашнее задание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">День 2 · Продукт</div>
+    <a href="#d2-goal" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Цель и задачи</a>
+    <a href="#d2-timeline" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Таймлайн 90 мин</a>
+    <a href="#d2-types" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Типология украшений</a>
+    <a href="#d2-production" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> 9 этапов производства</a>
+    <a href="#d2-hw" class="sidebar-link"><div class="sidebar-dot" style="--c:#C9A84C"></div> Домашнее задание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">День 3 · Деньги</div>
+    <a href="#d3-goal" class="sidebar-link"><div class="sidebar-dot" style="--c:#5A9B6E"></div> Цель и задачи</a>
+    <a href="#d3-calc" class="sidebar-link"><div class="sidebar-dot" style="--c:#5A9B6E"></div> Формула и калькулятор</a>
+    <a href="#d3-models" class="sidebar-link"><div class="sidebar-dot" style="--c:#5A9B6E"></div> Два пути</a>
+    <a href="#d3-gonogo" class="sidebar-link"><div class="sidebar-dot" style="--c:#5A9B6E"></div> Форма Go/No-Go</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Операционка</div>
+    <a href="#checklist-host" class="sidebar-link"><div class="sidebar-dot" style="--c:#8A8070"></div> Чек-лист ведущего</a>
+    <a href="#scoring" class="sidebar-link"><div class="sidebar-dot" style="--c:#8A8070"></div> Скоринг участников</a>
+    <a href="#metrics" class="sidebar-link"><div class="sidebar-dot" style="--c:#8A8070"></div> Метрики и KPI</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow">Внутренний ресурс команды</div>
+  <h1 class="page-title">Программа<br><em>Лаборатории</em></h1>
+  <p class="page-subtitle">Полное руководство по проведению трёхдневного интенсива. Скрипты, таймлайны, домашние задания, чек-листы и ответы на типичные ситуации.</p>
+  <div class="page-meta">
+    <div class="meta-chip">3 дня · 90 мин/день</div>
+    <div class="meta-chip">Формат: онлайн</div>
+    <div class="meta-chip">До 20 участников</div>
+    <div class="meta-chip">Версия 1.0 · 2026</div>
+  </div>
+</div>
+
+<!-- ─── OVERVIEW ─── -->
+<span class="section-anchor" id="overview"></span>
+<div class="section-title">Структура и принципы</div>
+
+<div class="tip info">
+  <div class="tip-icon">ℹ</div>
+  <div>Лаборатория — это <strong>не курс и не лекция</strong>. Это серия коротких встреч и домашних заданий в режиме «пинг-понг»: даём рамку → участник делает конкретное действие → команда Affinity разбирает результат.</div>
+</div>
+
+<div class="two-col">
+  <div class="col-card" style="--c-top: var(--day1);">
+    <div class="col-card-title">Что происходит за 3 дня</div>
+    <div class="col-list">
+      <div class="col-item">День 1: Код личного бренда → 1–2 символа</div>
+      <div class="col-item">День 2: Линейка украшений → 2–4 позиции</div>
+      <div class="col-item">День 3: Экономика → просчитанный продукт</div>
+      <div class="col-item">После: Скоринг → звонки → договоры</div>
+    </div>
+  </div>
+  <div class="col-card" style="--c-top: var(--day3);">
+    <div class="col-card-title">Что получает участник на выходе</div>
+    <div class="col-list">
+      <div class="col-item">Ювелирный концепт, привязанный к бренду</div>
+      <div class="col-item">Черновая линейка: hero + базовые + лимитки</div>
+      <div class="col-item">Базовый расчёт экономики проекта</div>
+      <div class="col-item">Решение: Go / No-Go / Пауза</div>
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="principles"></span>
+<div class="section-title">Правило «пинг-понг»</div>
+
+<div class="info-block">
+  <div class="info-block-title"><span class="ib-icon">◈</span> Как работает пинг-понг</div>
+  <div class="timeline" style="--day-color: var(--gold);">
+    <div class="timeline-slot">
+      <div class="timeline-time">Ведущий</div>
+      <div class="timeline-body">
+        <div class="timeline-slot-title">Даёт рамку</div>
+        <div class="timeline-slot-desc">Короткий блок контекста (5–15 мин): примеры, чек-лист, вопрос к аудитории</div>
+      </div>
+    </div>
+    <div class="timeline-slot">
+      <div class="timeline-time">Участник</div>
+      <div class="timeline-body">
+        <div class="timeline-slot-title">Делает действие</div>
+        <div class="timeline-slot-desc">Пишет в чат, заполняет гуглдок — часть прямо на встрече, часть — в ДЗ</div>
+      </div>
+    </div>
+    <div class="timeline-slot">
+      <div class="timeline-time">Ведущий+ИИ</div>
+      <div class="timeline-body">
+        <div class="timeline-slot-title">Комментирует и разбирает</div>
+        <div class="timeline-slot-desc">2–3 лучших примера разбираются вслух, остальные получают фидбэк через бота</div>
+      </div>
+    </div>
+    <div class="timeline-slot">
+      <div class="timeline-time">→ Далее</div>
+      <div class="timeline-body">
+        <div class="timeline-slot-title">Следующий цикл</div>
+        <div class="timeline-slot-desc">Участник углубляет или переходит к новому заданию</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tip warn">
+  <div class="tip-icon">⚠</div>
+  <div><strong>Кто не делает ДЗ и не пишет в чат</strong> — мягко «отпускается» в пул догрева. Это не отчисление, это просто приоритизация тех, кто готов работать.</div>
+</div>
+
+<hr class="fancy">
+
+<!-- ─── DAY 1 ─── -->
+<span class="section-anchor" id="d1-goal"></span>
+
+<div class="day-header" style="--day-color: var(--day1);">
+  <div class="day-num-block" style="background: var(--day1);">
+    <div class="day-num-big">1</div>
+    <div class="day-num-label">ДЕНЬ</div>
+  </div>
+  <div class="day-info" style="border-top-color: var(--day1);">
+    <div class="day-label" style="color: var(--day1);">БЛОК ПЕРВЫЙ</div>
+    <div class="day-title">Смыслы и код личного бренда</div>
+    <div class="day-goal">Участник уходит с кодом бренда, описанием ядра аудитории и 1–2 символами</div>
+    <div class="day-chips">
+      <div class="day-chip" style="color:var(--day1); border-color:rgba(74,138,196,0.3); background:rgba(74,138,196,0.06);">90 мин (вариант А)</div>
+      <div class="day-chip" style="color:var(--day1); border-color:rgba(74,138,196,0.3); background:rgba(74,138,196,0.06);">150 мин (вариант Б)</div>
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d1-timeline"></span>
+<div class="section-title" style="--day-color:var(--day1);">Таймлайн · 90 минут</div>
+
+<div class="timeline" style="--day-color: var(--day1);">
+  <div class="timeline-slot">
+    <div class="timeline-time">00:00–15</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Вход и хук</div>
+      <div class="timeline-slot-desc">Приветствие + хук «Классическая ювелирка мертва». Объяснение: «это не про красивое, это про смыслы». Структура трёх дней.</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">15:00–45</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Реальность рынка</div>
+      <div class="timeline-slot-desc">Слайды: почему дорого входить, где деньги в ювелирке. Примеры Sokolov, Pandora. Ключевая мысль: «деньги в аудитории, а не в золоте». Вопрос в чат: «какой у вас актив?»</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">45:00–75</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Интерактив: код личного бренда</div>
+      <div class="timeline-slot-desc">Ведущий показывает пример (2–3 мин). Чек-лист в чат. Участники пишут ответы. Ведущий комментирует 2–3 лучших вслух + бот даёт обратную связь остальным.</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">75:00–90</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Домашнее задание и выход</div>
+      <div class="timeline-slot-desc">4 задания на завтра до 12:00. Мотивация: «всё, что напишете, мы не судим — это черновик». Прощание с энергией.</div>
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d1-scripts"></span>
+<div class="section-title">Скрипты ведущего</div>
+
+<div class="script-box" style="--day-color: var(--day1);">
+  <div class="script-label">Скрипт входа (0–15 мин)</div>
+  <div class="script-text"><span class="highlight">"Привет! Спасибо, что вы здесь.</span>
+
+Три дня назад вы получили приглашение на эту лабораторию.
+Вы подумали: 'может быть, это про украшения и красивые вещи?'
+
+<span class="highlight">На самом деле это не про красивое.
+Это про смыслы.</span>
+Это про то, что люди носят, потому что это ОНИ.
+
+За три дня вы превратите ваше внимание в физический символ.
+Украшение, которое люди будут носить, потому что это про вас.
+
+Поехали."</div>
+</div>
+
+<div class="script-box" style="--day-color: var(--day1);">
+  <div class="script-label">Скрипт блока «Реальность рынка» (15–45 мин)</div>
+  <div class="script-text"><span class="highlight">"Дизайнер из Берлина создал 'идеальное кольцо'.
+Раскрыл в Instagram. Жилья нет.</span>
+Почему? Потому что красивое — это не то, что нужно.
+
+Нужно вот что:
+<span class="highlight">1) Аудитория, которая тебе верит
+2) Символ, который им нужен
+3) Экономика, которая работает</span>
+
+Вот с этого и начнём."</div>
+</div>
+
+<span class="section-anchor" id="d1-checklist"></span>
+<div class="section-title">Что показывать на слайдах</div>
+
+<div class="checklist-box" style="--day-color: var(--day1);">
+  <div class="checklist-title">Слайды блока «Рынок»</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div><span>Структура ювелирного рынка: где 300+ млрд и кто их забирает</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>3 боли классической модели: высокий вход, долгий цикл, риск склада</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Где зарабатывают деньги сегодня: бренд, маржа, контроль каналов</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>5 типов партнёров (слайд с иконками)
+        <span class="ci-sub">Блогеры / Инфлюенсеры → Эксперты с комьюнити → Ритейл и бутики → E-commerce → СМИ и Telegram</span>
+      </span>
+    </div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Модель Affinity: «вы — аудитория, мы — производство»</span></div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d1-interactive"></span>
+<div class="section-title">Интерактив: чек-лист кода бренда</div>
+
+<div class="checklist-box" style="--day-color: var(--day1);">
+  <div class="checklist-title">Чек-лист — отправляем в чат при интерактиве</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Ядро аудитории:</strong> размер, тип контакта, уровень доверия (1–10)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Топ-3 слова:</strong> которые вас характеризуют (конкретные, не «крутой»)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Главное убеждение:</strong> что вы пытаетесь передать аудитории</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Визуальный код:</strong> цвет, эстетика, стиль</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Архетип:</strong> герой, творец, бунтарь, мудрец, оракул...</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Символы:</strong> геометрия, животное, предмет, абстракция — что вас олицетворяет</span></div>
+  </div>
+</div>
+
+<div class="section-title">Как давать фидбэк в чате (примеры)</div>
+
+<div class="feedback-grid">
+  <div class="fb-row">
+    <div class="fb-bubble participant">
+      <div class="fb-who">Участник пишет</div>
+      «Я помогаю женщинам выйти из комфортной зоны»
+    </div>
+    <div class="fb-bubble coach">
+      <div class="fb-who">Ведущий отвечает</div>
+      «Люба, мощная одна фраза. 'Выйти из зоны' — конкретно. А украшение должно быть не мягким, а острым? Геометрия вместо плавных линий?»
+    </div>
+  </div>
+  <div class="fb-row">
+    <div class="fb-bubble participant">
+      <div class="fb-who">Участник пишет</div>
+      «Я крутой инфлюенсер»
+    </div>
+    <div class="fb-bubble coach">
+      <div class="fb-who">Ведущий / бот отвечает</div>
+      «Стоп, давайте конкретнее. 'Крутой' — общее. Что ты ДЕЛАЕШЬ, что людям нравится? Смотрят? Делают по совету? Пишут 'спасибо'?»
+    </div>
+  </div>
+</div>
+
+<div class="tip warn">
+  <div class="tip-icon">⚠</div>
+  <div><strong>Красный флаг:</strong> участник пишет «помогаю людям», «делаю жизнь лучше», «крутой контент». Это шаблоны — нужно углублять через конкретные вопросы.</div>
+</div>
+
+<span class="section-anchor" id="d1-hw"></span>
+<div class="hw-box" style="--day-color: var(--day1);">
+  <div class="hw-title">Домашнее задание — 4 задачи</div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 01</div>
+    <div class="hw-task-title">Расширенный код бренда (300–500 слов)</div>
+    <div class="hw-task-desc">Почему люди вас слушают? Какие 3 ценности несёте? Какая метафора вашего влияния? Какая роль в ювелирке вам близка?</div>
+    <div class="hw-task-items">
+      <div class="hw-task-item">Даритель — создаёт подарки смысла</div>
+      <div class="hw-task-item">Создатель — делает мир красивее</div>
+      <div class="hw-task-item">Проводник — ведёт к трансформации</div>
+      <div class="hw-task-item">Оракул — символизирует мудрость</div>
+    </div>
+  </div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 02</div>
+    <div class="hw-task-title">Символ на чертеже</div>
+    <div class="hw-task-desc">Нарисовать (хоть на бумаге, хоть в Figma) один символ, который олицетворяет вас. К нему — 2–3 предложения объяснения.</div>
+    <div class="hw-task-items">
+      <div class="hw-task-item">Геометрия: кольцо, линия, спираль, угол</div>
+      <div class="hw-task-item">Природа: животное, растение, элемент</div>
+      <div class="hw-task-item">Абстракция: форма, пустота, контраст</div>
+    </div>
+  </div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 03</div>
+    <div class="hw-task-title">Портрет покупателя (5 пунктов)</div>
+    <div class="hw-task-desc">Кто это? Почему доверяет? Какой статус хочет получить? Что остановит от покупки? При какой цене «wow», при какой «слишком дорого»?</div>
+  </div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 04</div>
+    <div class="hw-task-title">Три символа для трёх уровней</div>
+    <div class="hw-task-desc">Одно — для каждого (доступное). Одно — для избранных. Одно — для самых близких (клубное). Дать каждому одно кодовое слово.</div>
+  </div>
+
+  <div class="hw-deadline">⏰ Срок: <strong>завтра в 12:00</strong> перед Днём 2</div>
+</div>
+
+<div class="script-box">
+  <div class="script-label">Мотивация в конце Дня 1</div>
+  <div class="script-text"><span class="highlight">"Спасибо, что вы сегодня были честными. Не шаблонили, не притворялись.</span>
+
+Всё, что напишете в домашнем задании, мы не судим.
+Это ваш чёрный набросок, который завтра станет более чётким.
+Чем честнее ответите — тем лучше мы сможем помочь.
+
+<span class="highlight">Завтра собираемся в 10:00. Берите кофе. До встречи! ☕"</span></div>
+</div>
+
+<hr class="fancy">
+
+<!-- ─── DAY 2 ─── -->
+<span class="section-anchor" id="d2-goal"></span>
+
+<div class="day-header" style="--day-color: var(--day2);">
+  <div class="day-num-block" style="background: var(--day2);">
+    <div class="day-num-big">2</div>
+    <div class="day-num-label">ДЕНЬ</div>
+  </div>
+  <div class="day-info" style="border-top-color: var(--day2);">
+    <div class="day-label" style="color: var(--day2);">БЛОК ВТОРОЙ</div>
+    <div class="day-title">Продукт, линейка и производство</div>
+    <div class="day-goal">Участник собирает линейку: hero + базовые + опционально лимитка</div>
+    <div class="day-chips">
+      <div class="day-chip">90 мин (вариант А)</div>
+      <div class="day-chip">150 мин (вариант Б)</div>
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d2-timeline"></span>
+<div class="section-title">Таймлайн · 90 минут</div>
+
+<div class="timeline" style="--day-color: var(--day2);">
+  <div class="timeline-slot">
+    <div class="timeline-time">00:00–10</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Вход и разбор лучших кодов</div>
+      <div class="timeline-slot-desc">«Вчера вы дали нам 20 кодов». Ведущий зачитывает 2–3 лучших. Участники узнают себя — +100 к мотивации. Переход: «теперь как превратить это в украшение».</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">10:00–35</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Типология и дизайн</div>
+      <div class="timeline-slot-desc">Слайды: кольцо, кулон, браслет, серьги, брошь. Hero-продукт vs базовые vs лимитки. Примеры: Cartier Juste un clou, Pandora, Hermès.</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">35:00–60</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Интерактив: собираем линейку</div>
+      <div class="timeline-slot-desc">Ведущий показывает пример (2–3 мин). Чек-лист в чат. Участники заполняют гуглдок. Ведущий и бот комментируют ответы лайвом.</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">60:00–80</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Производство и реальность</div>
+      <div class="timeline-slot-desc">9 этапов производства. Что дорого в изготовлении, что нет. Ответы на техвопросы участников.</div>
+    </div>
+  </div>
+  <div class="timeline-slot">
+    <div class="timeline-time">80:00–90</div>
+    <div class="timeline-body">
+      <div class="timeline-slot-title">Домашнее задание и выход</div>
+      <div class="timeline-slot-desc">Таблица линейки + эскиз + вопрос для технолога. Срок: завтра в 12:00.</div>
+    </div>
+  </div>
+</div>
+
+<div class="script-box" style="--day-color: var(--day2);">
+  <div class="script-label">Скрипт входа Дня 2</div>
+  <div class="script-text"><span class="highlight">"Вчера я прочитал все ваши коды. Честно.</span>
+И вот что заметил: половина написала про людей, половина — про себя.
+И оба направления работают.
+
+Давайте зачитаю три самых интересных.
+<span class="comment">// [Зачитываешь 2–3 анонимных кода]</span>
+
+<span class="highlight">А теперь — магия. Как это становится украшением?"</span></div>
+</div>
+
+<span class="section-anchor" id="d2-types"></span>
+<div class="section-title">Типология украшений (слайды)</div>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Тип</th>
+      <th>Где видно</th>
+      <th>Смысл / роль</th>
+      <th>Примеры</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Кольцо</strong></td>
+      <td>На пальце, ежедневно</td>
+      <td>Статус, символ, «видно постоянно»</td>
+      <td>Обручальное, печать, Cartier</td>
+    </tr>
+    <tr>
+      <td><strong>Кулон</strong></td>
+      <td>На груди, избирательно</td>
+      <td>Рассказ, логотип, история</td>
+      <td>Крест, медаль, именной кулон</td>
+    </tr>
+    <tr>
+      <td><strong>Браслет</strong></td>
+      <td>На руке, когда поднял</td>
+      <td>Сигнал, событие, достижение</td>
+      <td>Клубные браслеты, браслеты-обещания</td>
+    </tr>
+    <tr>
+      <td><strong>Серьги</strong></td>
+      <td>В профиль, личное</td>
+      <td>Яркое, экспрессивное</td>
+      <td>Geometric, drops, chandelier</td>
+    </tr>
+    <tr>
+      <td><strong>Брошь</strong></td>
+      <td>Акцент на одежде</td>
+      <td>Редко, но мощно</td>
+      <td>Брошь как искусство, значок</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="info-block">
+  <div class="info-block-title"><span class="ib-icon">◈</span> Ярусность линейки — объяснить участникам</div>
+  <div class="timeline" style="--day-color: var(--gold);">
+    <div class="timeline-slot">
+      <div class="timeline-time">Герой</div>
+      <div class="timeline-body"><div class="timeline-slot-title">Главное украшение</div><div class="timeline-slot-desc">Берут 5–10% аудитории, но все запоминают. Это лицо бренда.</div></div>
+    </div>
+    <div class="timeline-slot">
+      <div class="timeline-time">Базовые</div>
+      <div class="timeline-body"><div class="timeline-slot-title">2–3 позиции</div><div class="timeline-slot-desc">Берут 50–70%, дополняют героя, создают комбо. Доступнее, проще.</div></div>
+    </div>
+    <div class="timeline-slot">
+      <div class="timeline-time">Лимитки</div>
+      <div class="timeline-body"><div class="timeline-slot-title">Сезонные / специальные</div><div class="timeline-slot-desc">Создают FOMO, дают якорь «новое». Дороже, реже, с историей.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Чек-лист линейки для интерактива</div>
+
+<div class="checklist-box" style="--day-color: var(--day2);">
+  <div class="checklist-title">Отправить в чат при интерактиве</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Герой-продукт:</strong> название/кодовое слово, тип, почему главное, материал, кому адресовано</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Базовое 1:</strong> что это, как связано с героем (часть символа / вариация / дополнение)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Базовое 2 (опц.):</strong> альтернативный вариант</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Лимитка (опц.):</strong> редкая версия + как позиционируете</span></div>
+  </div>
+</div>
+
+<div class="section-title">Как давать фидбэк по линейке</div>
+
+<div class="feedback-grid">
+  <div class="fb-row">
+    <div class="fb-bubble participant">
+      <div class="fb-who">Участник</div>
+      «Кольцо из серебра, спираль, символ роста»
+    </div>
+    <div class="fb-bubble coach">
+      <div class="fb-who">Ведущий</div>
+      «Отлично! Спираль = рост. А кому это кольцо? Всем или части? И главное: ты САМА это носила бы? Или "для других"?»
+    </div>
+  </div>
+  <div class="fb-row">
+    <div class="fb-bubble participant">
+      <div class="fb-who">Участник</div>
+      «Кулон, спираль, серебро. Но я сама не люблю кулоны»
+    </div>
+    <div class="fb-bubble coach">
+      <div class="fb-who">Ведущий / бот</div>
+      «Если не носите кулоны — это не ваше украшение. Давайте переделаем тип, но оставим спираль как метафору. Кольцо? Браслет?»
+    </div>
+  </div>
+</div>
+
+<div class="tip warn">
+  <div class="tip-icon">⚠</div>
+  <div><strong>Красный флаг:</strong> участник говорит «это украшение для моей аудитории, но я сам это не ношу». Значит, нет личной веры в продукт — нужна переработка концепции.</div>
+</div>
+
+<span class="section-anchor" id="d2-production"></span>
+<div class="section-title">9 этапов производства (слайды)</div>
+
+<div class="timeline" style="--day-color: var(--day2);">
+  <div class="timeline-slot"><div class="timeline-time">01</div><div class="timeline-body"><div class="timeline-slot-title">Дизайн и разработка</div><div class="timeline-slot-desc">Эскиз → техническое задание → выбор материалов. Участник не делает сам — но должен описать символ словами или через референс.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">02</div><div class="timeline-body"><div class="timeline-slot-title">3D-моделирование</div><div class="timeline-slot-desc">Affinity строит 3D-модель по ТЗ. Участник утверждает визуализацию.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">03</div><div class="timeline-body"><div class="timeline-slot-title">Прототипирование</div><div class="timeline-slot-desc">Печать или восковка. Проверка пропорций, посадки, веса.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">04</div><div class="timeline-body"><div class="timeline-slot-title">Литьё</div><div class="timeline-slot-desc">Серебро или золото → в форму. Базово 1–2 дня. Параллельное литьё возможно.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">05</div><div class="timeline-body"><div class="timeline-slot-title">Обработка и зачистка</div><div class="timeline-slot-desc">Удаление литника, предварительная зачистка заготовки.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">06</div><div class="timeline-body"><div class="timeline-slot-title">Закрепка камней</div><div class="timeline-slot-desc">Если есть камни — ручная закрепка. Добавляет 2–5 дней к сроку.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">07</div><div class="timeline-body"><div class="timeline-slot-title">Финишная обработка и полировка</div><div class="timeline-slot-desc">Матирование, глянец, оксидирование — в зависимости от ТЗ.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">08</div><div class="timeline-body"><div class="timeline-slot-title">Контроль качества</div><div class="timeline-slot-desc">Приёмка каждого изделия. Проба, маркировка, проверка на дефекты.</div></div></div>
+  <div class="timeline-slot"><div class="timeline-time">09</div><div class="timeline-body"><div class="timeline-slot-title">Упаковка и отправка</div><div class="timeline-slot-desc">Брендированная упаковка партнёра (если согласовано). Доставка.</div></div></div>
+</div>
+
+<div class="script-box" style="--day-color: var(--day2);">
+  <div class="script-label">Что говорить про производство</div>
+  <div class="script-text"><span class="highlight">"Вы не обязаны быть инженером. Но нужно понимать:</span>
+некоторые идеи могут быть дорогими в производстве.
+
+Например:
+<span class="highlight">• Ажур + мелкая закрепка = дорого и долго (4000+ ₽ работы)
+• Простая спираль = быстро и дёшево (1500–2000 ₽ работы)
+• Кулон с 50 камнями = 14+ дней производства</span>
+
+Мы смотрим на чертежи и сразу видим проблемы.
+Лучше узнать сейчас, чем потом."</div>
+</div>
+
+<span class="section-anchor" id="d2-hw"></span>
+<div class="hw-box" style="--day-color: var(--day2);">
+  <div class="hw-title">Домашнее задание — 3 задачи</div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 01</div>
+    <div class="hw-task-title">Полная таблица линейки</div>
+    <div class="hw-task-desc">Заполнить в гуглдоке по колонкам:</div>
+    <div class="hw-task-items">
+      <div class="hw-task-item">Название | Тип | Материал | Символ | Размер | Диапазон цены | Кому</div>
+    </div>
+  </div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 02</div>
+    <div class="hw-task-title">Нарисовать эскиз героя</div>
+    <div class="hw-task-desc">Хоть как: фото с бумаги, Figma, текстовое описание, Pinterest-ссылка как референс.</div>
+  </div>
+
+  <div class="hw-task">
+    <div class="hw-task-num">ДЗ 03</div>
+    <div class="hw-task-title">Один вопрос для технолога</div>
+    <div class="hw-task-desc">Любой вопрос о реализации: «можно ли серебро толщиной 1 мм?», «сколько камней можно поставить?» и т.п.</div>
+  </div>
+
+  <div class="hw-deadline">⏰ Срок: <strong>завтра в 12:00</strong> перед Днём 3</div>
+</div>
+
+<hr class="fancy">
+
+<!-- ─── DAY 3 ─── -->
+<span class="section-anchor" id="d3-goal"></span>
+
+<div class="day-header" style="--day-color: var(--day3);">
+  <div class="day-num-block" style="background: var(--day3);">
+    <div class="day-num-big">3</div>
+    <div class="day-num-label">ДЕНЬ</div>
+  </div>
+  <div class="day-info" style="border-top-color: var(--day3);">
+    <div class="day-label" style="color: var(--day3);">БЛОК ТРЕТИЙ</div>
+    <div class="day-title">Экономика, модели и решение</div>
+    <div class="day-goal">Участник просчитал себестоимость, выбрал модель и принял решение Go / No-Go</div>
+    <div class="day-chips">
+      <div class="day-chip" style="color:var(--day3);border-color:rgba(90,155,110,0.3);background:rgba(90,155,110,0.06);">90 мин (вариант А)</div>
+      <div class="day-chip" style="color:var(--day3);border-color:rgba(90,155,110,0.3);background:rgba(90,155,110,0.06);">150 мин (вариант Б)</div>
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d3-calc"></span>
+<div class="section-title">Формула и калькулятор</div>
+
+<div class="calc-box">
+  <div class="calc-title">Основная формула</div>
+  <span class="calc-line-key">СЕБЕСТОИМОСТЬ</span>    = Металл + Работа + Упаковка/Расходка
+  <span class="calc-line-key">РОЗНИЧНАЯ ЦЕНА</span>    = Себестоимость × 5–7  <span class="calc-line-head">(люкс = ×7)</span>
+  <span class="calc-line-key">МАРЖА</span>             = Розничная цена − Себестоимость
+  <div class="calc-divider"></div>
+  <span class="calc-line-key">ДОЛЯ ПАРТНЁРА</span>     = 70% от розничной цены
+  <span class="calc-line-key">ДОЛЯ AFFINITY</span>     = 30% от розничной цены
+</div>
+
+<div class="calc-box">
+  <div class="calc-title">Пример: кольцо из серебра 925 (конкретные цифры для слайда)</div>
+  <span class="calc-line-head">Серебро 925 | 3 грамма | 1500 ₽/г  =</span>  <span class="calc-line-val">4 500 ₽</span>
+  <span class="calc-line-head">Работа ювелира (литьё + полировка)  =</span>  <span class="calc-line-val">2 000 ₽</span>
+  <span class="calc-line-head">Расходные материалы (флюсы, упак.)  =</span>  <span class="calc-line-val">500 ₽</span>
+  <div class="calc-divider"></div>
+  <span class="calc-line-result">СЕБЕСТОИМОСТЬ              =  7 000 ₽</span>
+  <span class="calc-line-result">РОЗНИЧНАЯ ЦЕНА  (×5)       = 35 000 ₽</span>
+  <span class="calc-line-result">МАРЖА                      = 28 000 ₽</span>
+  <div class="calc-divider"></div>
+  <span class="calc-line-key">Доля партнёра (70%)        = 19 600 ₽</span>  <span class="calc-line-head">за одно кольцо</span>
+  <span class="calc-line-key">Доля Affinity  (30%)       =  8 400 ₽</span>  <span class="calc-line-head">за одно кольцо</span>
+  <div class="calc-divider"></div>
+  <span class="calc-line-head">Если 100 чел. и 5% купят (5 продаж):</span>
+  <span class="calc-line-result">Партнёр → 5 × 19 600 = 98 000 ₽</span>
+  <span class="calc-line-result">Affinity → 5 × 8 400  = 42 000 ₽</span>
+</div>
+
+<div class="checklist-box" style="--day-color: var(--day3);">
+  <div class="checklist-title">Калькулятор — шаблон для участников</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>Материал: серебро 925 или золото 750? × вес (граммы) × цена за грамм = ₽</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>Работа ювелира: простая (1500–2000) / средняя (2000–4000) / сложная (4000+) ₽</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>Расходки и упаковка: ≈ 300–700 ₽</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>Розничная цена: себестоимость × 5 (масс.) или × 7 (люкс)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span>Сценарии: при 10 продажах → ₽, при 20 → ₽, при 50 → ₽</span></div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d3-models"></span>
+<div class="section-title">Два пути — слайды для участников</div>
+
+<div class="two-col">
+  <div class="col-card" style="--c-top: var(--gold);">
+    <div class="col-card-title">⭐ Партнёрство 70/30</div>
+    <div class="col-list">
+      <div class="col-item">Ноль вложений в производство</div>
+      <div class="col-item">Тест спроса перед тиражом</div>
+      <div class="col-item">Affinity отвечает за качество</div>
+      <div class="col-item">Оплата только после предзаказов</div>
+    </div>
+    <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:11px; color:var(--warm-gray);">
+      <strong style="color:var(--ink);">Лучше для:</strong> блогеров 10k+, первый запуск, нет денег на вход
+    </div>
+  </div>
+  <div class="col-card" style="--c-top: var(--warm-gray);">
+    <div class="col-card-title">Контрактное производство</div>
+    <div class="col-list">
+      <div class="col-item">Полный контроль на партнёре</div>
+      <div class="col-item">Можно в существующий бизнес</div>
+      <div class="col-item">Свой склад, свои сроки</div>
+      <div class="col-item">Минимальный объём от 50–100 шт.</div>
+    </div>
+    <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:11px; color:var(--warm-gray);">
+      <strong style="color:var(--ink);">Лучше для:</strong> ритейл, бутики, когда дизайн утверждён и есть подушка
+    </div>
+  </div>
+</div>
+
+<span class="section-anchor" id="d3-gonogo"></span>
+<div class="section-title">Форма Go / No-Go — 5 вопросов</div>
+
+<div class="checklist-box" style="--day-color: var(--day3);">
+  <div class="checklist-title">Что участник заполняет в конце Дня 3</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Вопрос 1:</strong> Вам нравится ваша линейка? (да/нет) Если нет — почему?</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Вопрос 2:</strong> Верите, что ваша аудитория купит? (да/нет/не уверен) На сколько % (0–100)?</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Вопрос 3:</strong> Какой путь ближе? (партнёрство 70/30 / контракт / оба) Почему?</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Вопрос 4:</strong> Готовы маркетить сами? (да / нет / нужна помощь)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div>
+      <span><strong>Вопрос 5 — Решение:</strong> ☐ GO · ☐ MAYBE · ☐ NO-GO — с обоснованием</span></div>
+  </div>
+</div>
+
+<div class="script-box" style="--day-color: var(--day3);">
+  <div class="script-label">Заключительный скрипт Дня 3</div>
+  <div class="script-text"><span class="highlight">"Спасибо, что за три дня прошли полный цикл от смысла к числам.</span>
+Это сложная работа, и вы справились.
+
+Дальше мы говорим лично с теми, кто сказал GO или MAYBE.
+С остальными будем на связи —
+<span class="comment">// не говорим "отказ" — говорим "не сейчас"</span>
+может быть, через месяц идея переработается.
+
+<span class="highlight">Это не отказ. Это просто 'сейчас не сейчас'.
+
+Спасибо. До встречи на звонках! 🎊"</span></div>
+</div>
+
+<hr class="fancy">
+
+<!-- ─── CHECKLISTS ─── -->
+<span class="section-anchor" id="checklist-host"></span>
+<div class="section-title">Чек-лист ведущего — все три дня</div>
+
+<div class="checklist-box" style="--day-color: var(--day1);">
+  <div class="checklist-title">За день до встречи (общий)</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div><span>Все участники в Telegram-чате, ссылку отправили</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Напоминание отправлено (ссылка + время + часовой пояс)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Claude-бот работает (протестировать функцию ответа)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Список участников с аудиторией и типом (блогер / эксперт / ритейл)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Google Sheet открыт для сбора ответов</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Подготовлены 2–3 примера кодов/линеек (вымышленные или реальные)</span></div>
+  </div>
+</div>
+
+<div class="checklist-box" style="--day-color: var(--day2);">
+  <div class="checklist-title">За 10 минут до встречи</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div><span>Открыть презентацию, проверить все слайды</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Проверить звук и видео</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Открыть гуглдок для ответов (дать ссылку в чат)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Включить запись (если записываем)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Написать в чат: «Встречаемся через 5 мин!»</span></div>
+  </div>
+</div>
+
+<div class="checklist-box" style="--day-color: var(--day3);">
+  <div class="checklist-title">После каждой встречи</div>
+  <div class="checklist-items">
+    <div class="checklist-item"><div class="ci-box"></div><span>Отправить в чат ссылку на гуглдок с ДЗ + запись встречи</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>В боте отправить первые фидбэки (мотивация делать ДЗ)</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Вечером — кто начал писать ДЗ, дать им обратную связь ночью</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>Обновить Google Sheet: статус активности участников</span></div>
+    <div class="checklist-item"><div class="ci-box"></div><span>После Дня 3: скоринг → список для звонков → отправить Ване</span></div>
+  </div>
+</div>
+
+<hr class="fancy">
+
+<!-- ─── SCORING ─── -->
+<span class="section-anchor" id="scoring"></span>
+<div class="section-title">Скоринг участников — 0–100 баллов</div>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Критерий</th>
+      <th>Как считаем</th>
+      <th>Макс</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Активность</strong></td>
+      <td>Посещение встреч (до 10 б) + качество ДЗ (до 10 б) + активность в чате (до 5 б)</td>
+      <td class="td-gold">25</td>
+    </tr>
+    <tr>
+      <td><strong>Аудитория</strong></td>
+      <td>5k–10k = 10, 10k–50k = 15, 50k+ = 25. + доверие/ядро: до 10 б дополнительно</td>
+      <td class="td-gold">25</td>
+    </tr>
+    <tr>
+      <td><strong>Качество концепта</strong></td>
+      <td>Код бренда честный (10 б) + линейка логична (10 б) + экономика реалистична (5 б)</td>
+      <td class="td-gold">25</td>
+    </tr>
+    <tr>
+      <td><strong>Мотивация</strong></td>
+      <td>GO = 15, MAYBE = 10, NO-GO = 0. + готовность маркетить: да = +5, помощь = +3</td>
+      <td class="td-gold">15</td>
+    </tr>
+    <tr>
+      <td><strong>Прибыльность</strong></td>
+      <td>Реалистичная цена (5 б) + потенциальный доход AFFINITY привлекателен (5 б)</td>
+      <td class="td-gold">10</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Балл</th><th>Статус</th><th>Действие</th><th>Пример</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="td-gold"><strong>80–100</strong></td>
+      <td><span class="td-flag-red">🔴 ГОРЯЧИЙ</span></td>
+      <td>Звонить в эту неделю, предложение партнёрства</td>
+      <td>50k подп., GO, честный код, реалистичная цена</td>
+    </tr>
+    <tr>
+      <td class="td-gold"><strong>60–79</strong></td>
+      <td><span style="color:#B8900A; font-weight:600;">🟡 ТЁПЛЫЙ</span></td>
+      <td>Звонить на следующей неделе, уточнить намерения</td>
+      <td>20k подп., MAYBE, нужна помощь с маркетингом</td>
+    </tr>
+    <tr>
+      <td class="td-gold"><strong>40–59</strong></td>
+      <td><span class="td-flag-green">🟢 ХОЛОДНЫЙ</span></td>
+      <td>Рассылка + повторный оффер через месяц</td>
+      <td>8k подп., MAYBE, молчал в чате, 50% ДЗ</td>
+    </tr>
+    <tr>
+      <td class="td-gold"><strong>0–39</strong></td>
+      <td><span style="color:var(--warm-gray); font-weight:600;">⚫ БРАК</span></td>
+      <td>В базу, без звонка. Вернуться если сами напишут</td>
+      <td>NO-GO, не сдал ДЗ, аудитория неясна</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr class="fancy">
+
+<!-- ─── METRICS ─── -->
+<span class="section-anchor" id="metrics"></span>
+<div class="section-title">Метрики и KPI — целевые показатели</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Этап воронки</th><th>Целевой показатель</th><th>Конверсия</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Охват → клики на форму</td><td>50k охват → 500–1000 кликов</td><td class="td-gold">1–2%</td></tr>
+    <tr><td>Клики → заявки</td><td>500 кликов → 15–30 заявок</td><td class="td-gold">3–5%</td></tr>
+    <tr><td>Заявки → приглашение на лабу</td><td>30 заявок → 15–20 участников</td><td class="td-gold">50–70%</td></tr>
+    <tr><td>Участники → завершили День 3</td><td>20 участников → 16+ завершивших</td><td class="td-gold">80%+</td></tr>
+    <tr><td>Завершившие → Go-ответ</td><td>16 завершивших → 8–10 GO</td><td class="td-gold">50–70%</td></tr>
+    <tr><td>Go → подписанный договор</td><td>10 GO → 2–4 договора</td><td class="td-gold">30–40%</td></tr>
+  </tbody>
+</table>
+
+<div class="tip success">
+  <div class="tip-icon">✓</div>
+  <div><strong>Точка масштабирования:</strong> если после 2–3 когорт конверсия участник → GO составляет 50%+ → запускаем вторую волну трафика. Конверсия GO → договор 40%+ → нанимаем второго менеджера продаж.</div>
+</div>
+
+<div class="result-block">
+  <div class="result-icon">◆</div>
+  <div>
+    <div class="result-label">Итог первой когорты</div>
+    <div class="result-text">50k охвата → 2–4 подписанных договора на партнёрство за 3 недели</div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// Active sidebar link on scroll
+const links = document.querySelectorAll('.sidebar-link');
+const anchors = document.querySelectorAll('.section-anchor');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const target = document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+      if (target) target.classList.add('active');
+    }
+  });
+}, { rootMargin: '-52px 0px -80% 0px' });
+
+anchors.forEach(a => observer.observe(a));
+</script>
+</body>
+</html>
